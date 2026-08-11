@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://arcwise:arcwise@db:5432/arcwise
+      LLM_PROVIDER: ${LLM_PROVIDER:-local}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.6-luna}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: arcwise
+      POSTGRES_USER: arcwise
+      POSTGRES_PASSWORD: arcwise
+    volumes:
+      - arcwise_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arcwise -d arcwise"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  arcwise_postgres:
+
