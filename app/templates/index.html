@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block body_class %}landing-page{% endblock %}
+{% block content %}
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> TWO STATEFUL AI SYSTEMS</p>
+      <h1>AI that carries<br><em>context forward.</em></h1>
+      <p class="hero-lede">A working portfolio lab for personalized learning and evidence-grounded research—not two thin chatbot wrappers.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="/tutor">Open adaptive tutor <span>→</span></a>
+        <a class="button ghost" href="/research">Explore research agent</a>
+      </div>
+      <div class="tech-line">
+        <span>FASTAPI</span><i></i><span>POSTGRESQL</span><i></i><span>STRUCTURED OUTPUTS</span><i></i><span>DOCKER</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="System architecture visualization">
+      <div class="orbital orbital-one"></div><div class="orbital orbital-two"></div>
+      <div class="core-node"><span>STATE</span><b>01</b></div>
+      <div class="float-card card-profile">
+        <small>LEARNER STATE</small>
+        <b>TCP / IP</b>
+        <div class="mini-row"><span class="dot mint"></span>IP addresses <i>mastered</i></div>
+        <div class="mini-row"><span class="dot amber"></span>Default gateway <i>review</i></div>
+      </div>
+      <div class="float-card card-evidence">
+        <small>EVIDENCE TRACE</small>
+        <div class="evidence-score"><b>92</b><span>%<br>citation confidence</span></div>
+        <div class="score-line"><i></i></div>
+      </div>
+      <span class="coordinate coord-one">01 / PROFILE</span>
+      <span class="coordinate coord-two">02 / RETRIEVE</span>
+      <span class="coordinate coord-three">03 / VERIFY</span>
+    </div>
+  </section>
+
+  <section class="project-grid">
+    <article class="project-card tutor-project">
+      <div class="project-number">PROJECT / 01</div>
+      <div class="project-icon">↗</div>
+      <h2>Adaptive Conversational<br>Learning Assistant</h2>
+      <p>Builds a compact learner model from every turn, changes explanation strategy, remembers friction, and generates targeted follow-ups.</p>
+      <div class="feature-row"><span>Profile memory</span><span>Mode switching</span><span>Quiz loop</span></div>
+      <div class="mini-architecture">
+        <span>Question</span><b>→</b><span>State update</span><b>→</b><span>Adaptive answer</span>
+      </div>
+      <a href="/tutor" class="project-link">Launch working model <span>↗</span></a>
+    </article>
+    <article class="project-card research-project">
+      <div class="project-number">PROJECT / 02</div>
+      <div class="project-icon">⌁</div>
+      <h2>Multi-Agent Research &<br>Knowledge Assistant</h2>
+      <p>Plans complex questions, retrieves document evidence, checks support, and returns answers with inspectable source citations.</p>
+      <div class="feature-row"><span>PDF ingestion</span><span>Query planning</span><span>Verification</span></div>
+      <div class="mini-architecture">
+        <span>Plan</span><b>→</b><span>Retrieve</span><b>→</b><span>Verify</span><b>→</b><span>Cite</span>
+      </div>
+      <a href="/research" class="project-link">Launch working model <span>↗</span></a>
+    </article>
+  </section>
+
+  <section class="principle-band">
+    <p class="eyebrow"><span></span> ENGINEERING PRINCIPLE</p>
+    <blockquote>“The useful part of conversational AI is not the chat box. It is the system around the model: state, evidence, feedback, and failure behavior.”</blockquote>
+    <div class="metric-row">
+      <div><b>2</b><span>working apps</span></div><div><b>1</b><span>shared API</span></div><div><b>0</b><span>keys required</span></div><div><b>∞</b><span>iteration paths</span></div>
+    </div>
+  </section>
+</main>
+<footer><span>ARCWISE AI LAB</span><span>Built for inspection, conversation, and iteration.</span></footer>
+{% endblock %}
+

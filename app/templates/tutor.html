@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block body_class %}app-page tutor-page{% endblock %}
+{% block tutor_active %}active{% endblock %}
+{% block content %}
+<main class="workspace tutor-workspace">
+  <aside class="workspace-sidebar learner-sidebar">
+    <div class="sidebar-heading">
+      <p class="eyebrow"><span></span> LIVE MEMORY</p>
+      <h2>Learner profile</h2>
+      <p>Updated from signals in the conversation—not a copy of the transcript.</p>
+    </div>
+    <div class="mastery-card">
+      <div class="mastery-top"><span>Topic mastery</span><b id="mastery-value">20%</b></div>
+      <div class="mastery-track"><i id="mastery-bar" style="width:20%"></i></div>
+      <small id="topic-label">TCP/IP · building foundation</small>
+    </div>
+    <section class="memory-group">
+      <header><span class="memory-icon understood">✓</span><b>Understands</b></header>
+      <div id="understands-list" class="tag-list"><span class="empty-tag">No concepts confirmed yet</span></div>
+    </section>
+    <section class="memory-group">
+      <header><span class="memory-icon confused">?</span><b>Review queue</b></header>
+      <div id="confused-list" class="tag-list"><span class="empty-tag">Listening for confusion signals</span></div>
+    </section>
+    <section class="memory-group">
+      <header><span class="memory-icon mistake">↺</span><b>Previous friction</b></header>
+      <div id="mistakes-list" class="tag-list"><span class="empty-tag">No feedback recorded</span></div>
+    </section>
+    <div class="memory-event"><span></span><div><small>LATEST MEMORY UPDATE</small><p id="memory-update">Start a conversation to build the profile.</p></div></div>
+  </aside>
+
+  <section class="conversation-panel">
+    <header class="panel-header">
+      <div><p class="eyebrow"><span></span> PROJECT / 01</p><h1>Adaptive tutor</h1></div>
+      <div class="header-controls">
+        <label for="mode-select">Explanation mode</label>
+        <select id="mode-select">
+          <option value="step-by-step">Step-by-step</option>
+          <option value="beginner">Beginner</option>
+          <option value="concise">Concise</option>
+          <option value="example-driven">Example-driven</option>
+        </select>
+      </div>
+    </header>
+    <div id="chat-stream" class="chat-stream">
+      <div class="intro-message">
+        <span class="assistant-avatar">A</span>
+        <div>
+          <p class="message-label">ARCWISE TUTOR <i>LOCAL GROUNDED MODE</i></p>
+          <div class="message-body">
+            <h3>Let’s build a useful mental model.</h3>
+            <p>I’ll adapt the explanation and update the profile at left as you react. Try the TCP/IP walkthrough, or ask about SQL joins or basic machine learning.</p>
+          </div>
+        </div>
+      </div>
+      <div class="suggestion-row">
+        <button data-prompt="I'm confused about how ARP and the default gateway work together.">Explain ARP + gateway</button>
+        <button data-prompt="Give me a beginner explanation of SQL left joins.">Teach me LEFT JOIN</button>
+        <button data-prompt="Why is overfitting a problem in machine learning?">Explain overfitting</button>
+      </div>
+    </div>
+    <div id="quiz-card" class="quiz-card hidden"></div>
+    <form id="chat-form" class="composer">
+      <div class="composer-top"><span>ASK A QUESTION OR REACT TO THE EXPLANATION</span><button id="quiz-button" type="button" disabled>Quiz me</button></div>
+      <div class="composer-input"><textarea id="chat-input" rows="2" placeholder="Try: I still don't understand why ARP needs a broadcast…" required></textarea><button type="submit" aria-label="Send message">↑</button></div>
+      <p><span id="provider-label">Local grounded engine</span><i>·</i> Structured answer <i>·</i> Persistent memory</p>
+    </form>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/tutor.js"></script>{% endblock %}
+

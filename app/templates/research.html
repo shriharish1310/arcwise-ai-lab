@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block body_class %}app-page research-page{% endblock %}
+{% block research_active %}active{% endblock %}
+{% block content %}
+<main class="research-shell">
+  <header class="research-header">
+    <div><p class="eyebrow"><span></span> PROJECT / 02</p><h1>Research <em>orchestrator.</em></h1><p>Ask one complex question. Inspect every stage between intent and cited answer.</p></div>
+    <div class="research-stat"><small>WORKSPACE</small><b id="document-count">0</b><span>documents indexed</span></div>
+  </header>
+
+  <div class="research-grid">
+    <aside class="source-panel">
+      <div class="section-kicker"><span>01</span><div><b>Knowledge base</b><small>PDF · TXT · MD · CSV</small></div></div>
+      <label class="upload-zone" for="file-input">
+        <span class="upload-icon">＋</span><b>Drop source material</b><small>or click to browse · 10 MB max</small>
+        <input id="file-input" type="file" accept=".pdf,.txt,.md,.csv" multiple hidden>
+      </label>
+      <button id="sample-button" class="sample-button">Load three sample papers <span>→</span></button>
+      <div class="source-list-heading"><span>INDEXED SOURCES</span><b id="source-count">0</b></div>
+      <div id="source-list" class="source-list"><p class="empty-state">No documents yet. Load the sample set to see the complete workflow instantly.</p></div>
+    </aside>
+
+    <section class="answer-panel">
+      <form id="research-form" class="research-composer">
+        <label for="research-input">RESEARCH QUESTION</label>
+        <div><textarea id="research-input" rows="3" placeholder="Compare the methodology, results, and limitations across these papers." required></textarea><button type="submit">Run research <span>↗</span></button></div>
+        <p>Answers are restricted to uploaded evidence. Unsupported claims are refused.</p>
+      </form>
+
+      <div id="answer-empty" class="answer-empty">
+        <div class="empty-glyph"><span></span><b>⌁</b><span></span></div>
+        <h2>Evidence first. Synthesis second.</h2>
+        <p>Load the sample papers, then compare their approaches. The trace at right exposes planning, retrieval, verification, and generation.</p>
+      </div>
+      <article id="answer-result" class="answer-result hidden">
+        <header><div><p class="eyebrow"><span></span> VERIFIED RESPONSE</p><h2>Research synthesis</h2></div><div id="confidence-ring" class="confidence-ring"><b>0%</b><span>confidence</span></div></header>
+        <div id="answer-copy" class="answer-copy"></div>
+        <section><h3>Key findings</h3><ul id="summary-points"></ul></section>
+        <section class="limitations"><h3>Evidence limits</h3><ul id="limitations-list"></ul></section>
+        <section class="evidence-drawer"><header><h3>Retrieved evidence</h3><button id="toggle-evidence">Show chunks</button></header><div id="evidence-list" class="hidden"></div></section>
+      </article>
+    </section>
+
+    <aside class="trace-panel">
+      <div class="section-kicker"><span>02</span><div><b>Agent trace</b><small>LIVE ORCHESTRATION</small></div></div>
+      <div id="trace-list" class="trace-list">
+        <div class="trace-step idle"><i>1</i><div><b>Query planner</b><span>Waiting for a question</span></div></div>
+        <div class="trace-step idle"><i>2</i><div><b>Document retriever</b><span>Evidence store idle</span></div></div>
+        <div class="trace-step idle"><i>3</i><div><b>Evidence verifier</b><span>No claims to inspect</span></div></div>
+        <div class="trace-step idle"><i>4</i><div><b>Response generator</b><span>Awaiting verified context</span></div></div>
+      </div>
+      <div class="plan-box"><small>QUERY DECOMPOSITION</small><ol id="plan-list"><li>Methodology</li><li>Datasets</li><li>Results</li><li>Limitations</li></ol></div>
+      <div class="guardrail-box"><span>◆</span><div><b>Evidence guardrail</b><p id="guardrail-text">Generation stays locked until retrieval finds sufficiently relevant source text.</p></div></div>
+    </aside>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/research.js"></script>{% endblock %}
+
